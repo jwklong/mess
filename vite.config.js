@@ -21,10 +21,8 @@ export default defineConfig(({ mode }) => {
 			customPlugin
 		],
 		server: {
-			port
-		},
-		preview: {
-			port
+			port,
+			allowedHosts: true
 		}
 	};
 });
