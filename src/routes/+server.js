@@ -1,6 +1,6 @@
 import { WebSocketServer } from 'ws';
 
-import { SERVER_PORT } from '$app/env/public';
+import { SERVER_PORT, CLIENT_URL } from '$app/env/public';
 
 import Server from '#lib/server/server.js';
 import Client from '#lib/server/client.js';
@@ -16,7 +16,14 @@ globalThis._ws = ws;
 const server = new Server();
 
 ws.on('connection', (socket, req) => {
-    const url = new URL(req.url, `http://${req.headers.host ?? "localhost"}`);
+    let url;
+    try {
+        url = new URL(req.url, CLIENT_URL);
+    } catch (e) {
+        console.warn("Invalid URL: ", e);
+        socket.close(1007);
+        return;
+    }
 
     const id = url.searchParams.get('id');
     if (id) {

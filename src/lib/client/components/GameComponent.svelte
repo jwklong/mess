@@ -57,7 +57,7 @@
         height: 100%;
         max-height: 560px;
         position: absolute;
-        top: max(0px, calc(50% - 304px));
+        top: max(0px, calc(50% - 280px));
         left: 0;
         justify-content: center;
         align-items: center;
