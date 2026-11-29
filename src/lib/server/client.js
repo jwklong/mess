@@ -80,6 +80,12 @@ export default class Client extends EventEmitter {
             moves: this.lobby.board.moves,
             config: this.lobby.config
         }));
+
+        if (this.lobby.board.isPromoting) {
+            this.sendVotePromotion();
+        } else {
+            this.sendVoteMove();
+        }
     }
 
     sendPlayersUpdate(w, b) {

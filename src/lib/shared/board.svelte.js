@@ -233,7 +233,7 @@ export default class Board {
             typeof move.nx !== "number" || typeof move.ny !== "number" ||
             !(typeof move.passant === "boolean" || typeof move.passant === "undefined") ||
             !(typeof move.castling === "number" || typeof move.castling === "undefined") ||
-            this.board[move.y][move.x].color !== color
+            this.board[move.y][move.x].color !== color || color !== this.turn
         ) return false;
 
         return this.getPossibleMoves(move.x, move.y).some(v => Board.movesEqual(v, move));
