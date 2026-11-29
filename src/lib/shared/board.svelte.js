@@ -272,6 +272,7 @@ export default class Board {
         this.moves = [];
 
         this.turn = Color.WHITE;
+        this.outcome = Color.UNKNOWN;
 
         this.isPromoting = false;
         this.promotionVotes = {
