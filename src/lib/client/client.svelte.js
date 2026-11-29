@@ -114,12 +114,12 @@ export default class Client {
 
     handleVoteMove(data) {
         this.voteMoves = data.moves;
-        this.timerTimeout = data.timeout + Date.now();
+        this.timerTimeout = data.timeout === 0 ? 0 : (data.timeout + Date.now());
     }
 
     handleVotePromotion(data) {
         this.board.promotionVotes = data.votes;
-        this.timerTimeout = data.timeout + Date.now();
+        this.timerTimeout = data.timeout === 0 ? 0 : (data.timeout + Date.now());
     }
 
     handleMakeMove(data) {
