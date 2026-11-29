@@ -119,7 +119,7 @@ export default class Client extends EventEmitter {
         this.socket.send(JSON.stringify({
             opcode: SharedEvent.VOTE_MOVE,
             moves: includesMoves ? Array.from(this.lobby.moveVotes.values()) : [],
-            timeout: this.lobby.moveCooldownTimeout
+            timeout: this.lobby.moveCooldownTimeout - Date.now()
         }));
     }
 
@@ -127,7 +127,7 @@ export default class Client extends EventEmitter {
         this.socket.send(JSON.stringify({
             opcode: SharedEvent.VOTE_PROMOTION,
             votes: this.lobby.board.promotionVotes,
-            timeout: this.lobby.moveCooldownTimeout
+            timeout: this.lobby.moveCooldownTimeout - Date.now()
         }));
     }
 
