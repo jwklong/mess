@@ -5,6 +5,8 @@ import Board from "#lib/shared/board.svelte.js";
 import { Color, PieceType, SharedEvent } from "#lib/shared/enums.js";
 import defaultConfig from "#lib/shared/config.js";
 
+import { SERVER_URL } from '$app/env/public';
+
 export default class Client {
     /**
      * @param {WebSocket} socket
@@ -59,7 +61,7 @@ export default class Client {
 
     static create(id, config) {
         return new Promise((resolve, reject) => {
-            const socket = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}:8081/${id ? `?id=${id}` : '?' + Object.entries(config).map(([k, v]) => `${k}=${v}`).join('&')}`);
+            const socket = new WebSocket(`${SERVER_URL}/${id ? `?id=${id}` : '?' + Object.entries(config).map(([k, v]) => `${k}=${v}`).join('&')}`);
             const onError = (event) => {
                 reject("Failed");
             };

@@ -1,5 +1,7 @@
 import { WebSocketServer } from 'ws';
 
+import { SERVER_PORT } from '$app/env/public';
+
 import Server from '#lib/server/server.js';
 import Client from '#lib/server/client.js';
 import defaultConfig from '#lib/shared/config.js';
@@ -7,7 +9,7 @@ import { VotingStyle } from '#lib/shared/enums.js';
 
 if (globalThis._ws) globalThis._ws.close();
 const ws = new WebSocketServer({ 
-  port: 8081 
+  port: SERVER_PORT
 });
 globalThis._ws = ws;
 
