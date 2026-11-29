@@ -59,7 +59,7 @@ export default class Client {
 
     static create(id, config) {
         return new Promise((resolve, reject) => {
-            const socket = new WebSocket(`ws://localhost:8081/${id ? `?id=${id}` : '?' + Object.entries(config).map(([k, v]) => `${k}=${v}`).join('&')}`);
+            const socket = new WebSocket(`ws://${location.host}:8081/${id ? `?id=${id}` : '?' + Object.entries(config).map(([k, v]) => `${k}=${v}`).join('&')}`);
             const onError = (event) => {
                 reject("Failed");
             };
