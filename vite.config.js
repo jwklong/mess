@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, loadEnv } from 'vite';
 
@@ -11,7 +11,7 @@ const customPlugin = {
 
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), '');
-	const port = Number(env.CLIENT_PORT) || 8080;
+	const port = Number(env.PORT) || 8080;
 
 	return {
 		plugins: [
