@@ -15,6 +15,8 @@
 
 {@render children()}
 
+<a class="source" href="https://github.com/jwklong/mess" target="_blank">view source</a>
+
 <style>
 	:global(:root) {
 		background-color: #333;
@@ -24,4 +26,14 @@
 	:global(*) {
 		font-family: 'Rubik', sans-serif;
 	}
+
+    .source {
+        position: absolute;
+        left: 8px;
+        bottom: 4px;
+        font-size: 1rem;
+        color: #888;
+        text-decoration: none;
+        font-weight: 400;
+    }
 </style>
