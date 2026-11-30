@@ -36,7 +36,7 @@
         z-index: 10;
         width: 100%;
         height: 100%;
-        backdrop-filter: brightness(0.5) blur(8px);
+        backdrop-filter: brightness(0.5) blur(0.5rem);
         display: flex;
         justify-content: center;
         align-items: center;
