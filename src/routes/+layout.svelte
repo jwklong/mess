@@ -21,6 +21,7 @@
 	:global(:root) {
 		background-color: #333;
 		color: #fff;
+		font-size: 1.7vmin;
 	}
 
 	:global(*) {
@@ -29,8 +30,8 @@
 
     .source {
         position: absolute;
-        left: 8px;
-        bottom: 4px;
+        left: 0.5rem;
+        bottom: 0.25rem;
         font-size: 1rem;
         color: #888;
         text-decoration: none;

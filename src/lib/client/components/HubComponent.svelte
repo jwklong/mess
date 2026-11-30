@@ -35,7 +35,7 @@
                 mess is like chess but designed for any amount of people.
                 players get put into two teams, and then get to vote on the next move for their team!
                 theres also no checks so technically you can blunder your king as well (because why not).
-                go make a lobby or get someone elses lobby code 🥺
+                go make a lobby or get someone elses lobby code
             </span>
         </div>
     </div>
@@ -52,39 +52,39 @@
         justify-content: center;
         align-items: center;
         overflow: hidden;
-        gap: 16px;
+        gap: 1rem;
     }
 
     .column {
-        height: 480px;
-        width: 320px;
+        height: 30rem;
+        width: 20rem;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 1rem;
     }
 
     .box {
         flex: 1;
         background-color: #555;
-        border-radius: 4px;
-        padding: 8px;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 1rem;
     }
 
     button {
         margin-top: auto;
         font-weight: 600;
-        font-size: 1.5em;
-        padding: 0.25em;
-        border-radius: 4px;
+        font-size: 1.5rem;
+        padding: 0.25rem;
+        border-radius: 0.25rem;
         border: none;
     }
 
     .id {
-        border-radius: 4px;
-        font-size: 3em;
+        border-radius: 0.25rem;
+        font-size: 3rem;
         border: none;
         background-color: #333;
         color: #fff;
@@ -94,12 +94,12 @@
     .title {
         display: flex;
         align-items: center;
-        font-size: 1.5em;
+        font-size: 1.5rem;
         font-weight: 600;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     .title img {
-        height: 48px;
+        height: 3rem;
     }
 </style>
