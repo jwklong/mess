@@ -36,7 +36,14 @@
         <div class="timer" class:black={(client.board.outcome !== Color.UNKNOWN ? client.board.outcome : client.board.turn) === Color.BLACK}>
             <div class="progress" style:width="{timerProgress * 100}%"></div>
         </div>
-        <BoardComponent board={client.board} color={client.color} moves={client.voteMoves} onMove={client.sendVoteMove} onPromote={client.sendVotePromotion} />
+        <BoardComponent
+            board={client.board}
+            color={client.color}
+            disableMoves={!client.config.allowChangingMoves && client.madeMove}
+            moves={client.voteMoves}
+            onMove={client.sendVoteMove}
+            onPromote={client.sendVotePromotion}
+        />
     </div>
     <div class="info">
         <span class="id">{client.lobbyId}</span>

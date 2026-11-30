@@ -6,9 +6,10 @@
     /** @type {{
      *      board: Board
      *      color: Color
+     *      disableMoves?: boolean
      *      onPromote?: (piece: PieceType) => void
      * }} */
-    let { board, color, onPromote } = $props();
+    let { board, color, disableMoves = false, onPromote } = $props();
 </script>
 
 <div class="root" class:hidden={!board.isPromoting || board.outcome !== Color.UNKNOWN}>
@@ -19,9 +20,9 @@
             <!-- svelte-ignore a11y_missing_attribute -->
             <img
                 class:black={board.turn === Color.BLACK}
-                class:disabled={board.turn !== color}
+                class:disabled={disableMoves || board.turn !== color}
                 src={PieceAssets.get(piece)}
-                onclick={_ => board.turn === color && onPromote?.(piece)}
+                onclick={_ => !disableMoves && board.turn === color && onPromote?.(piece)}
             />
             <span>x{votes}</span>
         </div>

@@ -11,10 +11,11 @@
      *      board: Board
      *      color: Color
      *      moves?: Move[]
+     *      disableMoves?: boolean
      *      onMove?: (move: Move) => void
      *      onPromote?: (piece: PieceType) => void
      * }} */
-    let { board, color, moves = [], onMove, onPromote } = $props();
+    let { board, color, moves = [], disableMoves = false, onMove, onPromote } = $props();
 
     /** @type {[number, number]?}*/
     let selectedPos = $state(null);
@@ -29,7 +30,7 @@
      * @param {boolean} force
      */
     function selectPiece(x, y, force = false) {
-        if (color !== board.turn || board.isPromoting || board.outcome !== Color.UNKNOWN || color !== board.board[y][x].color) return;
+        if (disableMoves || !board.canMakeMove(color) || color !== board.board[y][x].color) return;
         if (!force && selectedPos && selectedPos[0] === x && selectedPos[1] === y) selectedPos = null;
         else selectedPos = [x, y];
     }
@@ -62,13 +63,13 @@
                         <div
                             class="piece"
                             class:selected={piece === selectedPiece}
-                            draggable={board.turn === color && !board.isPromoting && board.outcome !== Color.UNKNOWN}
+                            draggable={!disableMoves && board.canMakeMove(color)}
                             ondragstart={() => selectPiece(x, y, true)}
                             ondragend={() => selectedPos = null}
                             onclick={() => selectPiece(x, y)}
                         >
                             <!-- svelte-ignore a11y_missing_attribute -->
-                            <img src={PieceAssets.get(piece.type)} class:black={piece.color === Color.BLACK} />
+                            <img src={PieceAssets.get(piece.type)} draggable="false" class:black={piece.color === Color.BLACK} />
                         </div>
                     {/if}
                 </div>
@@ -76,7 +77,7 @@
         </div>
     {/each}
     <MovesComponent flipped={color === Color.BLACK} moves={moves} />
-    <PromotionComponent board={board} color={color} onPromote={onPromote} />
+    <PromotionComponent board={board} color={color} disableMoves={disableMoves} onPromote={onPromote} />
 </div>
 
 <style>
