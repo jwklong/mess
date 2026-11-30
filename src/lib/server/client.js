@@ -100,7 +100,7 @@ export default class Client extends EventEmitter {
      * @param {Move} move 
      */
     handleVoteMove(move) {
-        if (!this.lobby.board.validateMove(move, this.color)) return;
+        if (!this.lobby.board.validateMove(move, this.color) || (this.lobby.moveVotes.has(this) && !this.lobby.config.allowChangingMoves)) return;
         this.lobby.moveVotes.set(this, move);
         this.lobby.requestBoardUpdate();
     }
@@ -109,7 +109,7 @@ export default class Client extends EventEmitter {
      * @param {PieceType} piece 
      */
     handleVotePromotion(piece) {
-        if (!this.lobby.board.isPromoting || this.lobby.board.outcome !== Color.UNKNOWN || this.color !== this.lobby.board.turn || this.lobby.board.promotionVotes[piece] === undefined) return;
+        if (!this.lobby.board.canMakePromote(this.color, piece) || (this.lobby.promotionVotes.has(this) && !this.lobby.config.allowChangingMoves)) return;
         this.lobby.promotionVotes.set(this, piece);
         this.lobby.requestBoardUpdate();
     }
