@@ -23,6 +23,7 @@ export default class Client {
 
         this.board = new Board();
         this.voteMoves = $state([]);
+        this.madeMove = $state(false);
 
         /** @type {Color} */
         this.color = $state(Color.WHITE);
@@ -96,6 +97,7 @@ export default class Client {
      * @param {Move} move 
      */
     sendVoteMove(move) {
+        this.madeMove = true;
         this.socket.send(JSON.stringify({
             opcode: SharedEvent.VOTE_MOVE,
             move
@@ -106,6 +108,7 @@ export default class Client {
      * @param {PieceType} piece
      */
     sendVotePromotion(piece) {
+        this.madeMove = true;
         this.socket.send(JSON.stringify({
             opcode: SharedEvent.VOTE_PROMOTION,
             piece
@@ -123,6 +126,7 @@ export default class Client {
     }
 
     handleMakeMove(data) {
+        this.madeMove = false;
         this.voteMoves = [];
         this.board.resetPromotionVotes();
         this.board.makeMove(data.move);
@@ -130,6 +134,7 @@ export default class Client {
     }
 
     handleResetBoard(data) {
+        this.madeMove = false;
         this.board.resetAll();
         this.voteMoves = [];
         this.color = data.color;

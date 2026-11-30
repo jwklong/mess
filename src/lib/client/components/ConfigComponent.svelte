@@ -20,6 +20,10 @@
         <span>Show votes to everyone</span>
         <input type="checkbox" readonly={readonly} onclick={e => readonly && e.preventDefault()} bind:checked={config.sendMovesToEveryone} />
     </div>
+    <div class="option" title="Lets players change moves after already making one">
+        <span>Allow changing moves</span>
+        <input type="checkbox" readonly={readonly} onclick={e => readonly && e.preventDefault()} bind:checked={config.allowChangingMoves} />
+    </div>
     <div class="option" title="Any piece can be captured via en passant, not just pawns">
         <span>En passant all pieces</span>
         <input type="checkbox" readonly={readonly} onclick={e => readonly && e.preventDefault()} bind:checked={config.passantAll} />

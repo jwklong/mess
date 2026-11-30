@@ -51,6 +51,9 @@ export default function() {
             if (url.searchParams.has('sendMovesToEveryone') && url.searchParams.get('sendMovesToEveryone') === 'true') {
                 config.sendMovesToEveryone = true;
             }
+            if (url.searchParams.has('allowChangingMoves') && url.searchParams.get('allowChangingMoves') === 'false') {
+                config.allowChangingMoves = false;
+            }
             if (url.searchParams.has('passantAll') && url.searchParams.get('passantAll') === 'true') {
                 config.passantAll = true;
             }

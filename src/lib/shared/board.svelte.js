@@ -227,13 +227,13 @@ export default class Board {
      */
     validateMove(move, color) {
         if (
-            this.isPromoting || this.outcome !== Color.UNKNOWN ||
+            !this.canMakeMove(color) ||
             typeof move !== "object" || move === null ||
             typeof move.x !== "number" || typeof move.y !== "number" ||
             typeof move.nx !== "number" || typeof move.ny !== "number" ||
             !(typeof move.passant === "boolean" || typeof move.passant === "undefined") ||
             !(typeof move.castling === "number" || typeof move.castling === "undefined") ||
-            this.board[move.y][move.x].color !== color || color !== this.turn
+            this.board[move.y][move.x].color !== color
         ) return false;
 
         return this.getPossibleMoves(move.x, move.y).some(v => Board.movesEqual(v, move));
@@ -281,6 +281,21 @@ export default class Board {
             [PieceType.ROOK]: 0,
             [PieceType.QUEEN]: 0
         };
+    }
+
+    /**
+     * @param {Color} color 
+     */
+    canMakeMove(color) {
+        return this.turn === color && this.outcome === Color.UNKNOWN && !this.isPromoting;
+    }
+
+    /**
+     * @param {Color} color
+     * @param {PieceType} piece 
+     */
+    canMakePromote(color, piece) {
+        return this.turn === color && this.outcome === Color.UNKNOWN && this.isPromoting && this.promotionVotes[piece] !== undefined;
     }
 }
 
