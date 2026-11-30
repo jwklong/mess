@@ -1,4 +1,6 @@
 <script>
+	import { EXTRA_CREDIT, EXTRA_CREDIT_TEXT, EXTRA_CREDIT_URL } from "$app/env/public";
+
 	let { children } = $props();
 
 	import Icon from "#lib/client/assets/icon.svg";
@@ -16,6 +18,9 @@
 {@render children()}
 
 <a class="source" href="https://github.com/jwklong/mess" target="_blank">view source</a>
+{#if EXTRA_CREDIT === 'true'}
+	<a class="extracredit" href={EXTRA_CREDIT_URL} target="_blank">{EXTRA_CREDIT_TEXT}</a>
+{/if}
 
 <style>
 	:global(:root) {
@@ -27,13 +32,21 @@
 		font-family: 'Rubik', sans-serif;
 	}
 
-    .source {
+    a {
         position: absolute;
-        left: 8px;
         bottom: 4px;
         font-size: 1rem;
         color: #888;
         text-decoration: none;
         font-weight: 400;
     }
+
+	.source {
+        left: 8px;
+	}
+
+	.extracredit {
+        right: 8px;
+	}
+
 </style>
