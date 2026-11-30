@@ -87,7 +87,7 @@
         aspect-ratio: 1;
         display: flex;
         flex-direction: column;
-        border-radius: 4px;
+        border-radius: 0.25rem;
         overflow: hidden;
     }
     .root.flipped {

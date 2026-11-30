@@ -34,22 +34,23 @@
     .root {
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 0.5rem;
     }
     .option {
         display: flex;
         background-color: #333;
-        padding: 4px;
-        padding-left: 8px;
-        border-radius: 4px;
+        padding: 0.25rem 0.5rem;
+        border-radius: 0.25rem;
         justify-content: space-between;
+        height: 1.25rem;
     }
 
     input, select {
         background-color: #0000;
-        border: 2px solid #888;
-        border-radius: 4px;
+        border: 0.15rem solid #888;
+        border-radius: 0.25rem;
         color: #fff;
+        font-size: 0.8rem;
     }
 
     select option {
@@ -57,7 +58,7 @@
     }
 
     input[type=number] {
-        width: 48px;
+        width: 3rem;
         color: #fff;
         text-align: center;
     }
@@ -75,7 +76,7 @@
     input[type=checkbox] {
         accent-color: #888;
         margin: 0;
-        width: 1em;
-        font-size: 1em;
+        width: 1rem;
+        font-size: 1rem;
     }
 </style>

@@ -26,6 +26,7 @@
 	:global(:root) {
 		background-color: #333;
 		color: #fff;
+		font-size: 1.7vmin;
 	}
 
 	:global(*) {
@@ -34,7 +35,7 @@
 
     a {
         position: absolute;
-        bottom: 4px;
+        bottom: 0.25rem;
         font-size: 1rem;
         color: #888;
         text-decoration: none;
@@ -42,11 +43,11 @@
     }
 
 	.source {
-        left: 8px;
+        left: 0.5rem;
 	}
 
 	.extracredit {
-        right: 8px;
+        right: 0.5rem;
 	}
 
 </style>

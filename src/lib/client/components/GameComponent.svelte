@@ -61,24 +61,30 @@
     .root {
         display: flex;
         width: 100%;
-        height: 100%;
-        max-height: 560px;
+        height: 35rem;
+        max-height: 35rem;
         position: absolute;
-        top: max(0px, calc(50% - 280px));
+        top: calc(50% - 35rem / 2);
         left: 0;
         justify-content: center;
         align-items: center;
         overflow: hidden;
     }
 
+    .board {
+        display: flex;
+        flex-direction: column;
+        width: 32rem;
+    }
+
     .timer {
-        width: 512px;
-        height: 32px;
-        margin-bottom: 16px;
-        border-radius: 4px;
+        width: 100%;
+        height: 2rem;
+        margin-bottom: 1rem;
+        border-radius: 0.25rem;
         overflow: hidden;
         box-sizing: border-box;
-        border: 3px solid #fff;
+        border: 0.15rem solid #fff;
     }
     .timer.black {
         border-color: #000;
@@ -93,35 +99,35 @@
     }
 
     .info {
-        margin-left: 16px;
-        padding: 8px;
+        margin-left: 1rem;
+        padding: 0.5rem;
         height: 100%;
-        width: 240px;
+        width: 15rem;
         background-color: #555;
         box-sizing: border-box;
-        border-radius: 4px;
+        border-radius: 0.25rem;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 0.5rem;
     }
 
     .id {
-        font-size: 3em;
+        font-size: 3rem;
         text-align: center;
-        margin: 8px 0;
+        margin: 0.5rem 0;
     }
 
     .players {
         display: flex;
         justify-content: space-around;
-        gap: 8px;
+        gap: 0.5rem;
     }
     .players > * {
         flex: 1;
         text-align: center;
         background-color: #fff;
         color: #000;
-        border-radius: 4px;
+        border-radius: 0.25rem;
     }
     .players > .black {
         background-color: #000;
@@ -131,6 +137,6 @@
     .title {
         text-align: center;
         font-weight: 600;
-        margin-top: 0.5em;
+        margin-top: 0.25rem;
     }
 </style>
