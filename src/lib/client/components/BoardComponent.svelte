@@ -69,7 +69,7 @@
                             onclick={() => selectPiece(x, y)}
                         >
                             <!-- svelte-ignore a11y_missing_attribute -->
-                            <img src={PieceAssets.get(piece.type)} class:black={piece.color === Color.BLACK} />
+                            <img src={PieceAssets.get(piece.type)} draggable="false" class:black={piece.color === Color.BLACK} />
                         </div>
                     {/if}
                 </div>
