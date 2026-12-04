@@ -21,6 +21,10 @@ export default class Server extends EventEmitter {
         this.lobbies = new Set();
         /** @type {Map<string, Lobby>} */
         this.lobbiesById = new Map();
+
+        const publicLobby = new Lobby("public", {persistent: true});
+        this.lobbies.add(publicLobby);
+        this.lobbiesById.set("public", publicLobby);
     }
 
     static CLIENT_ADDED = 'CLIENT_ADDED'

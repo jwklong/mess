@@ -83,7 +83,7 @@ export default class Lobby extends EventEmitter {
         this.sendPlayersUpdate();
         this.sendBoardUpdate();
 
-        if (this.clients.size === 0) this.emit(Lobby.LOBBY_EMPTY, this);
+        if (this.clients.size === 0 && !this.config.persistent) this.emit(Lobby.LOBBY_EMPTY, this);
     }
 
     /**

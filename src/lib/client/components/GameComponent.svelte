@@ -46,7 +46,7 @@
         />
     </div>
     <div class="info">
-        <span class="id">{client.lobbyId}</span>
+        <span class="id">{client.lobbyId.toUpperCase()}</span>
         <span class="title">Players</span>
         <span class="players">
             <span class="white">{client.whitePlayers}</span>

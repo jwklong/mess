@@ -24,6 +24,7 @@
         <div class="box" style:flex="initial">
             <input class="id" bind:this={lobbyInput} placeholder="123456" type="text" maxlength="6" />
             <button onclick={() => lobbyInput.value.length === 6 && createClient(lobbyInput.value)}>Join lobby</button>
+            <button class="small" onclick={() => createClient("public")}>Join public lobby</button>
         </div>
         <div class="box">
             <div class="title">
@@ -70,7 +71,7 @@
         padding: 0.5rem;
         display: flex;
         flex-direction: column;
-        gap: 1rem;
+        gap: 0.5rem;
     }
 
     button {
@@ -80,6 +81,10 @@
         padding: 0.25rem;
         border-radius: 0.25rem;
         border: none;
+    }
+    button.small {
+        font-size: 1rem;
+        margin-top: 0.5rem;
     }
 
     .id {

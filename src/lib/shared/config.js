@@ -6,7 +6,10 @@ const defaultConfig = {
     sendMovesToEveryone: false,
     allowChangingMoves: true,
 
-    passantAll: false
+    passantAll: false,
+
+    // private configuration
+    persistent: false
 };
 
 export default defaultConfig;
