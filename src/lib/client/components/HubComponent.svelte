@@ -22,7 +22,7 @@
     </div>
     <div class="column">
         <div class="box" style:flex="initial">
-            <input class="id" bind:this={lobbyInput} placeholder="123456" type="text" maxlength="6" />
+            <input class="id" bind:this={lobbyInput} onkeypress={e => e.key === "Enter" && createClient(lobbyInput.value)} placeholder="123456" type="text" maxlength="6" />
             <button onclick={() => lobbyInput.value.length === 6 && createClient(lobbyInput.value)}>Join lobby</button>
             <button class="small" onclick={() => createClient("public")}>Join public lobby</button>
         </div>
